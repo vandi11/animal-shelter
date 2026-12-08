@@ -1,16 +1,34 @@
 import { TestBed } from '@angular/core/testing';
-import { CanActivateFn } from '@angular/router';
+import { ActivatedRouteSnapshot, Router, RouterStateSnapshot, UrlTree, provideRouter } from '@angular/router';
+import { Auth } from './auth';
 import { adminGuard } from './admin-guard';
 
 describe('adminGuard', () => {
-  const executeGuard: CanActivateFn = (...guardParameters) =>
-    TestBed.runInInjectionContext(() => adminGuard(...guardParameters));
+  function run(loggedIn: boolean, admin: boolean) {
+    TestBed.configureTestingModule({
+      providers: [
+        provideRouter([]),
+        { provide: Auth, useValue: { isLoggedIn: () => loggedIn, isAdmin: () => admin } },
+      ],
+    });
+    return TestBed.runInInjectionContext(() =>
+      adminGuard({} as ActivatedRouteSnapshot, {} as RouterStateSnapshot),
+    );
+  }
 
-  beforeEach(() => {
-    TestBed.configureTestingModule({});
+  function path(result: unknown): string {
+    return TestBed.inject(Router).serializeUrl(result as UrlTree);
+  }
+
+  it('az admint beengedi', () => {
+    expect(run(true, true)).toBe(true);
   });
 
-  it('should be created', () => {
-    expect(executeGuard).toBeTruthy();
+  it('a kijelentkezett felhasználót a belépéshez irányítja', () => {
+    expect(path(run(false, false))).toBe('/login');
+  });
+
+  it('a sima felhasználót a kezdőlapra irányítja', () => {
+    expect(path(run(true, false))).toBe('/');
   });
 });
