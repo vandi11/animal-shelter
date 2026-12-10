@@ -1,5 +1,8 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { AnimalList } from './animal-list';
+import { provideRouter } from '@angular/router';
+import { of } from 'rxjs';
+import { PetApi } from '../../services/pet-api';
 
 describe('AnimalList', () => {
   let component: AnimalList;
@@ -8,6 +11,10 @@ describe('AnimalList', () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       imports: [AnimalList],
+      providers: [
+        provideRouter([]),
+        { provide: PetApi, useValue: { getAll: () => of([]) } },
+],
     }).compileComponents();
 
     fixture = TestBed.createComponent(AnimalList);
