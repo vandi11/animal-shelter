@@ -1,30 +1,34 @@
-<h1 class="h3 mb-3">Állatok</h1>
+<div class="mb-4">
+  <h1 class="h2 mb-1">Állatok</h1>
+  <p class="text-muted mb-0">Találd meg a hozzád illő társat.</p>
+</div>
 
-<div class="row g-2 mb-4">
-  <div class="col-12 col-sm-6 col-md-4">
-    <select class="form-select" [ngModel]="species()"
-            (ngModelChange)="species.set($event); load()">
-      <option value="">Minden faj</option>
-      <option value="dog">Kutya</option>
-      <option value="cat">Macska</option>
-      <option value="rabbit">Nyúl</option>
-    </select>
+<div class="mb-4">
+  <div class="d-flex flex-wrap gap-2" role="group" aria-label="Faj szerinti szűrés">
+    <button type="button" class="filter-chip" [class.active]="species() === ''"
+            [attr.aria-pressed]="species() === ''"
+            (click)="species.set(''); load()">Mind</button>
+    <button type="button" class="filter-chip" [class.active]="species() === 'dog'"
+            [attr.aria-pressed]="species() === 'dog'"
+            (click)="species.set('dog'); load()">🐶 Kutya</button>
+    <button type="button" class="filter-chip" [class.active]="species() === 'cat'"
+            [attr.aria-pressed]="species() === 'cat'"
+            (click)="species.set('cat'); load()">🐱 Macska</button>
+    <button type="button" class="filter-chip" [class.active]="species() === 'rabbit'"
+            [attr.aria-pressed]="species() === 'rabbit'"
+            (click)="species.set('rabbit'); load()">🐰 Nyúl</button>
   </div>
 
-<div class="row g-2 mb-4">
-  <div class="col-12 col-sm-6 col-md-4">
-    <select class="form-select" [ngModel]="gender()"
-            (ngModelChange)="gender.set($event); load()">
+  <div class="d-flex flex-wrap gap-2 mt-3">
+    <select class="form-select form-select-sm w-auto" aria-label="Nem"
+            [ngModel]="gender()" (ngModelChange)="gender.set($event); load()">
       <option value="">Minden nem</option>
       <option value="male">Hím</option>
       <option value="female">Nőstény</option>
       <option value="unknown">Ismeretlen</option>
     </select>
-  </div>
-  
-  <div class="col-12 col-sm-6 col-md-4">
-    <select class="form-select" [ngModel]="adopted()"
-            (ngModelChange)="adopted.set($event); load()">
+    <select class="form-select form-select-sm w-auto" aria-label="Állapot"
+            [ngModel]="adopted()" (ngModelChange)="adopted.set($event); load()">
       <option value="false">Gazdát keres</option>
       <option value="true">Már örökbe fogadták</option>
       <option value="">Mind</option>
@@ -33,8 +37,18 @@
 </div>
 
 @if (loading()) {
-  <div class="text-center py-5">
-    <div class="spinner-border" role="status"></div>
+  <div class="row row-cols-1 row-cols-sm-2 row-cols-lg-3 g-4" aria-busy="true">
+    @for (n of [1, 2, 3, 4, 5, 6]; track n) {
+      <div class="col">
+        <div class="card pet-card h-100">
+          <div class="skeleton skeleton-photo"></div>
+          <div class="card-body">
+            <div class="skeleton skeleton-line w-50"></div>
+            <div class="skeleton skeleton-line w-75 mt-2"></div>
+          </div>
+        </div>
+      </div>
+    }
   </div>
 } @else if (error()) {
   <div class="alert alert-danger">{{ error() }}</div>
@@ -42,28 +56,34 @@
   <div class="row row-cols-1 row-cols-sm-2 row-cols-lg-3 g-4">
     @for (pet of pets(); track pet.id) {
       <div class="col">
-        <div class="card h-100">
-          @if (api.photoUrl(pet); as photo) {
-            <img [src]="photo" class="card-img-top" [alt]="pet.name">
-          }
-          <div class="card-body">
-            <h2 class="h5 card-title">{{ pet.name }}</h2>
-            <p class="card-text text-muted mb-1">
-              {{ speciesLabels[pet.species] ?? pet.species }} · {{ genderLabels[pet.gender] }}
-            </p>
-            @if (pet.color) {
-              <p class="card-text text-muted small mb-0">Szín: {{ pet.color }}</p>
+        <article class="card pet-card h-100">
+          <a [routerLink]="['/animals', pet.id]" class="pet-media"
+             [attr.aria-label]="'Részletek: ' + pet.name">
+            @if (api.photoUrl(pet); as photo) {
+              <img [src]="photo" class="pet-photo" [alt]="pet.name" loading="lazy">
+            } @else {
+              <div class="pet-photo pet-photo-placeholder" aria-hidden="true">
+                {{ speciesEmoji[pet.species] ?? '🐾' }}
+              </div>
             }
+            <span class="pet-chip">{{ speciesLabels[pet.species] ?? pet.species }}</span>
             @if (pet.adopted) {
-              <span class="badge text-bg-secondary mt-2">Örökbe fogadták</span>
+              <span class="pet-ribbon">Örökbe fogadták</span>
             }
+          </a>
+          <div class="card-body pb-2">
+            <h2 class="h5 card-title mb-1">{{ pet.name }}</h2>
+            <p class="text-muted mb-0">
+              {{ genderLabels[pet.gender] }}
+              @if (pet.color) {
+                <span> · {{ colorLabels[pet.color] ?? pet.color }}</span>
+              }
+            </p>
           </div>
           <div class="card-footer bg-transparent border-0 pb-3">
-            <a class="btn btn-primary w-100" [routerLink]="['/animals', pet.id]">
-              Részletek
-            </a>
+            <a class="btn btn-soft w-100" [routerLink]="['/animals', pet.id]">Részletek →</a>
           </div>
-        </div>
+        </article>
       </div>
     } @empty {
       <p class="text-muted">Nincs a feltételeknek megfelelő állat.</p>

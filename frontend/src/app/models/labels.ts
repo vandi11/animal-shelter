@@ -7,6 +7,12 @@ export const SPECIES_LABELS: Record<string, string> = {
   rabbit: 'Nyúl',
 };
 
+export const SPECIES_EMOJI: Record<string, string> = {
+  dog: '🐶',
+  cat: '🐱',
+  rabbit: '🐰',
+};
+
 export const GENDER_LABELS: Record<Gender, string> = {
   male: 'Hím',
   female: 'Nőstény',
@@ -17,6 +23,25 @@ export const HEALTH_LABELS: Record<string, string> = {
   healthy: 'Egészséges',
   'under observation': 'Megfigyelés alatt',
   'needs treatment': 'Kezelésre szorul',
+};
+
+export const COLOR_LABELS: Record<string, string> = {
+  black: 'fekete',
+  white: 'fehér',
+  gray: 'szürke',
+  silver: 'ezüst',
+  red: 'piros',
+  maroon: 'bordó',
+  yellow: 'sárga',
+  olive: 'olajzöld',
+  lime: 'élénkzöld',
+  green: 'zöld',
+  aqua: 'türkiz',
+  teal: 'kékeszöld',
+  blue: 'kék',
+  navy: 'sötétkék',
+  fuchsia: 'rózsaszín',
+  purple: 'lila',
 };
 
 export const STATUS_LABELS: Record<AdoptionStatus, string> = {

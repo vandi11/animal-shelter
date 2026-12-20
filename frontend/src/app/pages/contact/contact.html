@@ -1,0 +1,71 @@
+<div class="mb-4">
+  <h1 class="h2 mb-1">Kapcsolat</h1>
+  <p class="text-muted mb-0">Kérdésed van, vagy szeretnéd megtudni, hol találsz meg minket?</p>
+</div>
+
+<div class="row g-4">
+  <div class="col-12 col-lg-7">
+    <div class="row row-cols-1 row-cols-sm-2 g-3">
+      <div class="col">
+        <div class="contact-card">
+          <div class="contact-icon" aria-hidden="true">📍</div>
+          <h2 class="h6 mb-1">Cím</h2>
+          <p class="mb-2">{{ address }}</p>
+          <a [href]="mapLink" target="_blank" rel="noopener">Megnyitás a térképen</a>
+        </div>
+      </div>
+      <div class="col">
+        <div class="contact-card">
+          <div class="contact-icon" aria-hidden="true">📞</div>
+          <h2 class="h6 mb-1">Telefon</h2>
+          <p class="mb-2">{{ phone }}</p>
+          <a [href]="phoneLink">Hívás indítása</a>
+        </div>
+      </div>
+      <div class="col">
+        <div class="contact-card">
+          <div class="contact-icon" aria-hidden="true">✉️</div>
+          <h2 class="h6 mb-1">E-mail</h2>
+          <p class="mb-2">{{ email }}</p>
+          <a [href]="'mailto:' + email">E-mail írása</a>
+        </div>
+      </div>
+      <div class="col">
+        <div class="contact-card">
+          <div class="contact-icon" aria-hidden="true">🐾</div>
+          <h2 class="h6 mb-1">Örökbefogadás</h2>
+          <p class="mb-2">Nézd meg, kik várnak gazdira.</p>
+          <a routerLink="/animals">Állatok megtekintése</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-12 col-lg-5">
+    <div class="contact-card h-100">
+      <h2 class="h5 mb-3">Nyitvatartás</h2>
+      <table class="table table-borderless mb-0">
+        <tbody>
+          @for (item of hours; track item.day) {
+            <tr>
+              <th scope="row" class="fw-semibold ps-0">{{ item.day }}</th>
+              <td class="text-end pe-0">{{ item.hours }}</td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<section class="mt-5" aria-labelledby="faq-title">
+  <h2 id="faq-title" class="h4 mb-3">Gyakori kérdések</h2>
+  <div class="faq-list">
+    @for (faq of faqs; track faq.question) {
+      <details class="faq-item">
+        <summary>{{ faq.question }}</summary>
+        <p class="mb-0">{{ faq.answer }}</p>
+      </details>
+    }
+  </div>
+</section>
