@@ -14,6 +14,7 @@
         <li class="nav-item">
           <a class="nav-link" routerLink="/contact" routerLinkActive="active">Kapcsolat</a>
         </li>
+         
         @if (auth.isLoggedIn()) {
           <li class="nav-item">
             <a class="nav-link" routerLink="/my-requests" routerLinkActive="active">Kérelmeim</a>
@@ -36,7 +37,7 @@
           </li>
         } @else {
           <li class="nav-item">
-            <a class="nav-link" routerLink="/login" routerLinkActive="active">Belépés</a>
+            <a class="nav-link login-link" routerLink="/login" routerLinkActive="active">Belépés</a>
           </li>
         }
       </ul>

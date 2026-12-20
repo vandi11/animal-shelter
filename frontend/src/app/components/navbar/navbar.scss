@@ -1,0 +1,15 @@
+.navbar .nav-link.login-link {
+  background-color: #477557;
+  color: #ffffff;
+  border-radius: 50px;
+  padding: 8px 20px;
+  font-weight: 600;
+  transition: background-color 0.2s ease;
+
+  &:hover,
+  &:focus-visible,
+  &.active {
+    background-color: #365c44;
+    color: #ffffff;
+  }
+}
