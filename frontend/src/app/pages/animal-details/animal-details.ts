@@ -3,7 +3,13 @@ import { DatePipe } from '@angular/common';
 import { HttpErrorResponse } from '@angular/common/http';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { Pet } from '../../models/pet';
-import { GENDER_LABELS, HEALTH_LABELS, SPECIES_LABELS } from '../../models/labels';
+import {
+  COLOR_LABELS,
+  GENDER_LABELS,
+  HEALTH_LABELS,
+  SPECIES_EMOJI,
+  SPECIES_LABELS,
+} from '../../models/labels';
 import { PetApi } from '../../services/pet-api';
 import { AdoptionApi } from '../../services/adoption-api';
 import { Auth } from '../../services/auth';
@@ -22,8 +28,10 @@ export class AnimalDetails implements OnInit {
   protected readonly auth = inject(Auth);
 
   protected readonly speciesLabels = SPECIES_LABELS;
+  protected readonly speciesEmoji = SPECIES_EMOJI;
   protected readonly genderLabels = GENDER_LABELS;
   protected readonly healthLabels = HEALTH_LABELS;
+  protected readonly colorLabels = COLOR_LABELS;
 
   protected readonly pet = signal<Pet | null>(null);
   protected readonly loading = signal(true);

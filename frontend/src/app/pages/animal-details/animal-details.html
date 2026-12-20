@@ -10,11 +10,10 @@
   <div class="row g-4">
     <div class="col-12 col-md-5">
       @if (api.photoUrl(p); as photo) {
-        <img [src]="photo" class="img-fluid rounded" [alt]="p.name">
+        <img [src]="photo" class="pet-photo rounded-4 shadow-sm" [alt]="p.name">
       } @else {
-        <div class="bg-body-secondary rounded d-flex align-items-center justify-content-center text-muted"
-             style="height: 16rem;">
-          Nincs fotó
+        <div class="pet-photo pet-photo-placeholder rounded-4" aria-hidden="true">
+          {{ speciesEmoji[p.species] ?? '🐾' }}
         </div>
       }
     </div>
@@ -33,30 +32,42 @@
         <p>{{ p.description }}</p>
       }
 
-      <dl class="row mb-4">
+      <div class="row row-cols-2 g-2 mb-4">
         @if (age(); as a) {
-          <dt class="col-5 col-sm-4">Kor</dt>
-          <dd class="col-7 col-sm-8">{{ a }}</dd>
+          <div class="col"><div class="fact">
+            <div class="fact-label">Kor</div>
+            <div class="fact-value">{{ a }}</div>
+          </div></div>
         }
         @if (p.weight) {
-          <dt class="col-5 col-sm-4">Súly</dt>
-          <dd class="col-7 col-sm-8">{{ p.weight }} kg</dd>
+          <div class="col"><div class="fact">
+            <div class="fact-label">Súly</div>
+            <div class="fact-value">{{ p.weight }} kg</div>
+          </div></div>
         }
         @if (p.color) {
-          <dt class="col-5 col-sm-4">Szín</dt>
-          <dd class="col-7 col-sm-8">{{ p.color }}</dd>
+          <div class="col"><div class="fact">
+            <div class="fact-label">Szín</div>
+            <div class="fact-value">{{ colorLabels[p.color] ?? p.color }}</div>
+          </div></div>
         }
         @if (p.health_status) {
-          <dt class="col-5 col-sm-4">Egészség</dt>
-          <dd class="col-7 col-sm-8">{{ healthLabels[p.health_status] ?? p.health_status }}</dd>
+          <div class="col"><div class="fact">
+            <div class="fact-label">Egészség</div>
+            <div class="fact-value">{{ healthLabels[p.health_status] ?? p.health_status }}</div>
+          </div></div>
         }
-        <dt class="col-5 col-sm-4">Ivartalanított</dt>
-        <dd class="col-7 col-sm-8">{{ p.sterilized ? 'Igen' : 'Nem' }}</dd>
+        <div class="col"><div class="fact">
+          <div class="fact-label">Ivartalanított</div>
+          <div class="fact-value">{{ p.sterilized ? 'Igen' : 'Nem' }}</div>
+        </div></div>
         @if (p.arrival_date) {
-          <dt class="col-5 col-sm-4">Menhelyre érkezett</dt>
-          <dd class="col-7 col-sm-8">{{ p.arrival_date | date: 'yyyy.MM.dd' }}</dd>
+          <div class="col"><div class="fact">
+            <div class="fact-label">Érkezett</div>
+            <div class="fact-value">{{ p.arrival_date | date: 'yyyy.MM.dd' }}</div>
+          </div></div>
         }
-      </dl>
+      </div>
 
       @if (!p.adopted) {
         @if (requested()) {

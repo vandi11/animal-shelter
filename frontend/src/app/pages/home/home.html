@@ -1,23 +1,42 @@
-<section class="text-center py-5">
-  <h1 class="display-5 fw-bold">Találd meg új családtagodat</h1>
-  <p class="lead text-muted mx-auto mb-4" style="max-width: 36rem;">
+<section class="hero text-center">
+  <span class="hero-badge">🐾 Szerető gazdát keresünk</span>
+  <h1 class="hero-title">Találd meg <span class="accent">új családtagodat</span></h1>
+  <p class="hero-text text-muted">
     Menhelyünk kutyái, macskái és nyulai szerető gazdira várnak.
     Böngéssz az állatok között, és add le örökbefogadási kérelmedet online.
   </p>
-  <a class="btn btn-primary btn-lg" routerLink="/animals">Állatok megtekintése</a>
+  <div class="d-flex flex-wrap gap-2 justify-content-center">
+    <a class="btn btn-primary btn-lg px-4" routerLink="/animals">Állatok megtekintése</a>
+    <a class="btn btn-outline-secondary btn-lg px-4" routerLink="/login">Regisztráció</a>
+  </div>
+  <div class="hero-pets" aria-hidden="true">
+    <span>🐶</span><span>🐱</span><span>🐰</span>
+  </div>
 </section>
 
-<section class="row row-cols-1 row-cols-md-3 g-4 py-4 text-center">
-  <div class="col">
-    <h2 class="h5">1. Válassz</h2>
-    <p class="text-muted">Szűrj faj, nem és állapot szerint.</p>
-  </div>
-  <div class="col">
-    <h2 class="h5">2. Jelentkezz</h2>
-    <p class="text-muted">Regisztrálj, és add le a kérelmed egy kattintással.</p>
-  </div>
-  <div class="col">
-    <h2 class="h5">3. Fogadd örökbe</h2>
-    <p class="text-muted">A menhely munkatársai jóváhagyják a jelentkezést.</p>
+<section class="py-5" aria-labelledby="steps-title">
+  <h2 id="steps-title" class="h3 text-center mb-4">Hogyan működik?</h2>
+  <div class="row row-cols-1 row-cols-md-3 g-4">
+    <div class="col">
+      <div class="step-card h-100">
+        <div class="step-icon" aria-hidden="true">🔍</div>
+        <h3 class="h5">Válassz!</h3>
+        <p class="text-muted mb-0">Szűrj faj, nem és állapot szerint.</p>
+      </div>
+    </div>
+    <div class="col">
+      <div class="step-card h-100">
+        <div class="step-icon" aria-hidden="true">✍️</div>
+        <h3 class="h5">Jelentkezz!</h3>
+        <p class="text-muted mb-0">Regisztrálj, és add le a kérelmed egy kattintással.</p>
+      </div>
+    </div>
+    <div class="col">
+      <div class="step-card h-100">
+        <div class="step-icon" aria-hidden="true">🏡</div>
+        <h3 class="h5">Fogadd örökbe!</h3>
+        <p class="text-muted mb-0">A menhely munkatársai ellenőrzik és kezelik a jelentkezést.</p>
+      </div>
+    </div>
   </div>
 </section>

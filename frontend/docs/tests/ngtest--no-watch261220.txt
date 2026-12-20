@@ -1,0 +1,31 @@
+D:\2026_school\II. semester\VR\animal-shelter\frontend>ng test --no-watch
+Application bundle generation complete. [1.275 seconds] - 2026-12-20T12:45:05.058Z
+
+
+ RUN  v5.1.0 D:/2026_school/II. semester/VR/animal-shelter/frontend
+
+ ✓  frontend  src/app/pages/home/home.spec.ts (1 test) 54ms
+ ✓  frontend  src/app/services/auth-interceptor.spec.ts (3 tests) 38ms
+ ✓  frontend  src/app/services/auth.spec.ts (6 tests) 42ms
+ ✓  frontend  src/app/services/pet-api.spec.ts (7 tests) 53ms
+ ✓  frontend  src/app/services/auth-guard.spec.ts (2 tests) 6ms
+ ✓  frontend  src/app/services/adoption-api.spec.ts (3 tests) 29ms
+ ✓  frontend  src/app/pages/contact/contact.spec.ts (3 tests) 115ms
+ ✓  frontend  src/app/app.spec.ts (2 tests) 74ms
+ ✓  frontend  src/app/components/navbar/navbar.spec.ts (2 tests) 83ms
+ ✓  frontend  src/app/services/admin-guard.spec.ts (3 tests) 11ms
+ ✓  frontend  src/app/pages/admin/admin-pets/admin-pets.spec.ts (2 tests) 90ms
+ ✓  frontend  src/app/pages/login/login.spec.ts (1 test) 63ms
+ ✓  frontend  src/app/pages/animal-list/animal-list.spec.ts (1 test) 64ms
+ ✓  frontend  src/app/pages/adoption-request/adoption-request.spec.ts (3 tests) 114ms
+ ✓  frontend  src/app/pages/animal-details/animal-details.spec.ts (5 tests) 123ms
+ ✓  frontend  src/app/pages/admin/admin-pet-form/admin-pet-form.spec.ts (2 tests) 94ms
+ ✓  frontend  src/app/pages/admin/admin-requests/admin-requests.spec.ts (5 tests) 176ms
+
+ Test Files  17 passed (17)
+      Tests  51 passed (51)
+   Start at  13:45:05
+   Duration  2.75s (environment 68%, setup 22%, transform 3%, import 3%, tests 3%)
+
+
+D:\2026_school\II. semester\VR\animal-shelter\frontend>

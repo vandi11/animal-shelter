@@ -9,12 +9,14 @@ import { AdminPetForm } from './pages/admin/admin-pet-form/admin-pet-form';
 import { AdminRequests } from './pages/admin/admin-requests/admin-requests';
 import { authGuard } from './services/auth-guard';
 import { adminGuard } from './services/admin-guard';
+import { Contact } from './pages/contact/contact';
 
 export const routes: Routes = [
   { path: '', component: Home },
   { path: 'animals', component: AnimalList },
   { path: 'animals/:id', component: AnimalDetails },
   { path: 'my-requests', component: AdoptionRequest, canActivate: [authGuard] },
+  { path: 'contact', component: Contact },
   { path: 'login', component: Login },
   { path: 'admin/pets', component: AdminPets, canActivate: [adminGuard] },
   { path: 'admin/pets/new', component: AdminPetForm, canActivate: [adminGuard] },

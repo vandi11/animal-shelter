@@ -1,30 +1,33 @@
-<nav class="navbar navbar-expand-md bg-body-tertiary">
+<nav class="navbar navbar-expand-md navbar-glass sticky-top">
   <div class="container">
-    <a class="navbar-brand" routerLink="/">Állatmenhely</a>
+    <a class="navbar-brand" routerLink="/">🐾 Állatmenhely</a>
     <button class="navbar-toggler" type="button"
             data-bs-toggle="collapse" data-bs-target="#mainNav"
             aria-controls="mainNav" aria-expanded="false" aria-label="Menü">
       <span class="navbar-toggler-icon"></span>
     </button>
     <div class="collapse navbar-collapse" id="mainNav">
-      <ul class="navbar-nav ms-auto align-items-md-center">
+      <ul class="navbar-nav ms-auto align-items-md-center gap-md-1">
         <li class="nav-item">
           <a class="nav-link" routerLink="/animals" routerLinkActive="active">Állatok</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" routerLink="/contact" routerLinkActive="active">Kapcsolat</a>
         </li>
         @if (auth.isLoggedIn()) {
           <li class="nav-item">
             <a class="nav-link" routerLink="/my-requests" routerLinkActive="active">Kérelmeim</a>
           </li>
           @if (auth.isAdmin()) {
+            <li class="nav-item">
+              <a class="nav-link" routerLink="/admin/pets" routerLinkActive="active">Állatok kezelése</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" routerLink="/admin/requests" routerLinkActive="active">Beérkezett kérelmek</a>
+            </li>
+          }
           <li class="nav-item">
-            <a class="nav-link" routerLink="/admin/pets" routerLinkActive="active">Állatok kezelése</a>
-          </li>
-          <li class="nav-item">
-            <a class="nav-link" routerLink="/admin/requests" routerLinkActive="active">Beérkezett kérelmek</a>
-          </li>
-        }
-          <li class="nav-item">
-            <span class="navbar-text me-md-3">{{ auth.user()?.name }}</span>
+            <span class="navbar-text mx-md-2">{{ auth.user()?.name }}</span>
           </li>
           <li class="nav-item">
             <button type="button" class="btn btn-outline-secondary btn-sm" (click)="logout()">

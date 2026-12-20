@@ -3,6 +3,7 @@ import { FormsModule } from '@angular/forms';
 import { RouterLink } from '@angular/router';
 import { PetApi } from '../../services/pet-api';
 import { Gender, Pet } from '../../models/pet';
+import { COLOR_LABELS, GENDER_LABELS, SPECIES_EMOJI, SPECIES_LABELS } from '../../models/labels';
 
 @Component({
   selector: 'app-animal-list',
@@ -21,16 +22,10 @@ export class AnimalList implements OnInit {
   protected readonly gender = signal<'' | Gender>('');
   protected readonly adopted = signal<'' | 'true' | 'false'>('false');
 
-  protected readonly genderLabels: Record<Gender, string> = {
-    male: 'Hím',
-    female: 'Nőstény',
-    unknown: 'Ismeretlen',
-  };
-  protected readonly speciesLabels: Record<string, string> = {
-  dog: 'Kutya',
-  cat: 'Macska',
-  rabbit: 'Nyúl',
-  };
+  protected readonly speciesLabels = SPECIES_LABELS;
+  protected readonly speciesEmoji = SPECIES_EMOJI;
+  protected readonly genderLabels = GENDER_LABELS;
+  protected readonly colorLabels = COLOR_LABELS;
 
   ngOnInit(): void {
     this.load();
